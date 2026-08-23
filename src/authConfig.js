@@ -1,12 +1,13 @@
-// Entra ID (Azure AD) + API configuration for the SPA.
-// All values come from the VITE_ environment variables (see .env.example).
+// Hardcoded Azure configuration for local/static deployment.
+const AAD_CLIENT_ID = 'e8dfcb93-1639-4cf9-8d56-e22ee6955b21';
+const AAD_TENANT_ID = '5e53e527-bcbc-421e-a5fa-62eb287ad797';
+const API_SCOPE = 'api://e8dfcb93-1639-4cf9-8d56-e22ee6955b21/access_as_user';
+const API_BASE_URL = 'https://omsaibackend-dge0g2c5dadtc2ds.newzealandnorth-01.azurewebsites.net';
 
 export const msalConfig = {
   auth: {
-    clientId: import.meta.env.VITE_AAD_CLIENT_ID,
-    authority: `https://login.microsoftonline.com/${import.meta.env.VITE_AAD_TENANT_ID}`,
-    // window.location.origin works for both localhost:5173 (dev) and the
-    // deployed Static Web App URL — just register BOTH as redirect URIs.
+    clientId: AAD_CLIENT_ID,
+    authority: `https://login.microsoftonline.com/${AAD_TENANT_ID}`,
     redirectUri: window.location.origin,
     postLogoutRedirectUri: window.location.origin,
     navigateToLoginRequestUrl: false,
@@ -17,13 +18,11 @@ export const msalConfig = {
   },
 };
 
-// Scopes requested at sign-in. The API scope must be exposed on the app
-// registration and consented for this client.
 export const loginRequest = {
-  scopes: [import.meta.env.VITE_API_SCOPE],
+  scopes: [API_SCOPE],
 };
 
 export const apiConfig = {
-  baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001',
-  scope: import.meta.env.VITE_API_SCOPE,
+  baseUrl: API_BASE_URL,
+  scope: API_SCOPE,
 };
