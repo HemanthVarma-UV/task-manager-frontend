@@ -9,8 +9,8 @@ export default function SignIn() {
       <div className="signin-icon" aria-hidden="true">🔐</div>
       <h2>Welcome to Azure Tasks</h2>
       <p>
-        Sign in with your Microsoft Entra ID (Azure AD) work or school account to
-        manage tasks. Your token is validated by the backend API.
+        Sign in with your work, school, or personal Microsoft account to manage
+        tasks. Your token is validated by the backend API.
       </p>
       <button
         type="button"
